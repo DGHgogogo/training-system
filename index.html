@@ -1,0 +1,1370 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金融助贷新人培训管理系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        neutral: '#F5F7FA',
+                        dark: '#1D2129',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .sidebar-item-active {
+                @apply bg-primary/10 text-primary border-l-4 border-primary;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-neutral text-dark">
+    <div class="flex h-screen overflow-hidden">
+        <!-- 侧边导航栏 -->
+        <aside class="w-64 bg-dark text-white flex-shrink-0 overflow-y-auto">
+            <div class="p-6 border-b border-gray-700">
+                <h1 class="text-xl font-bold flex items-center gap-2">
+                    <i class="fa fa-graduation-cap text-primary"></i>
+                    培训管理系统
+                </h1>
+                <p class="text-gray-400 text-sm mt-1">金融助贷新人培训</p>
+            </div>
+            <nav class="p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#" class="sidebar-item-active flex items-center gap-3 px-4 py-3 rounded-lg transition-all" data-module="schedule">
+                            <i class="fa fa-calendar w-5 text-center"></i>
+                            <span>课程表管理</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-700/50 transition-all" data-module="classRecord">
+                            <i class="fa fa-users w-5 text-center"></i>
+                            <span>开班记录</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-700/50 transition-all" data-module="questionBank">
+                            <i class="fa fa-book w-5 text-center"></i>
+                            <span>题库系统</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-700/50 transition-all" data-module="exam">
+                            <i class="fa fa-pencil-alt w-5 text-center"></i>
+                            <span>考试系统</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-700/50 transition-all" data-module="document">
+                            <i class="fa fa-file w-5 text-center"></i>
+                            <span>资料系统</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-700/50 transition-all" data-module="audio">
+                            <i class="fa fa-microphone w-5 text-center"></i>
+                            <span>录音资料</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 overflow-y-auto p-6">
+            <!-- 课程表模块 -->
+            <div id="module-schedule" class="module-content">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold">课程表管理</h2>
+                    <p class="text-gray-500">为期三天的新人培训课程，可自由编辑调整</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- 第一天 -->
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-xl shadow p-4">
+                            <h3 class="text-lg font-semibold mb-4 text-primary">第一天</h3>
+                            
+                            <!-- 上午卡片 -->
+                            <div class="mb-4">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm font-medium">上午</span>
+                                    <span class="text-gray-500 text-sm">09:00 - 12:00</span>
+                                </div>
+                                <div id="day1-morning" class="space-y-3">
+                                    <!-- 课程项会动态生成 -->
+                                </div>
+                                <button onclick="addCourse('day1-morning')" class="mt-3 w-full py-2 border-2 border-dashed border-gray-200 rounded-lg text-gray-400 hover:border-primary hover:text-primary transition-all">
+                                    <i class="fa fa-plus mr-1"></i> 添加课程
+                                </button>
+                            </div>
+
+                            <!-- 下午卡片 -->
+                            <div>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">下午</span>
+                                    <span class="text-gray-500 text-sm">14:00 - 17:30</span>
+                                </div>
+                                <div id="day1-afternoon" class="space-y-3">
+                                    <!-- 课程项会动态生成 -->
+                                </div>
+                                <button onclick="addCourse('day1-afternoon')" class="mt-3 w-full py-2 border-2 border-dashed border-gray-200 rounded-lg text-gray-400 hover:border-primary hover:text-primary transition-all">
+                                    <i class="fa fa-plus mr-1"></i> 添加课程
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 第二天 -->
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-xl shadow p-4">
+                            <h3 class="text-lg font-semibold mb-4 text-primary">第二天</h3>
+                            
+                            <!-- 上午卡片 -->
+                            <div class="mb-4">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm font-medium">上午</span>
+                                    <span class="text-gray-500 text-sm">09:00 - 12:00</span>
+                                </div>
+                                <div id="day2-morning" class="space-y-3">
+                                    <!-- 课程项会动态生成 -->
+                                </div>
+                                <button onclick="addCourse('day2-morning')" class="mt-3 w-full py-2 border-2 border-dashed border-gray-200 rounded-lg text-gray-400 hover:border-primary hover:text-primary transition-all">
+                                    <i class="fa fa-plus mr-1"></i> 添加课程
+                                </button>
+                            </div>
+
+                            <!-- 下午卡片 -->
+                            <div>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">下午</span>
+                                    <span class="text-gray-500 text-sm">14:00 - 17:30</span>
+                                </div>
+                                <div id="day2-afternoon" class="space-y-3">
+                                    <!-- 课程项会动态生成 -->
+                                </div>
+                                <button onclick="addCourse('day2-afternoon')" class="mt-3 w-full py-2 border-2 border-dashed border-gray-200 rounded-lg text-gray-400 hover:border-primary hover:text-primary transition-all">
+                                    <i class="fa fa-plus mr-1"></i> 添加课程
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 第三天 -->
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-xl shadow p-4">
+                            <h3 class="text-lg font-semibold mb-4 text-primary">第三天</h3>
+                            
+                            <!-- 上午卡片 -->
+                            <div class="mb-4">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm font-medium">上午</span>
+                                    <span class="text-gray-500 text-sm">09:00 - 12:00</span>
+                                </div>
+                                <div id="day3-morning" class="space-y-3">
+                                    <!-- 课程项会动态生成 -->
+                                </div>
+                                <button onclick="addCourse('day3-morning')" class="mt-3 w-full py-2 border-2 border-dashed border-gray-200 rounded-lg text-gray-400 hover:border-primary hover:text-primary transition-all">
+                                    <i class="fa fa-plus mr-1"></i> 添加课程
+                                </button>
+                            </div>
+
+                            <!-- 下午卡片 -->
+                            <div>
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">下午</span>
+                                    <span class="text-gray-500 text-sm">14:00 - 16:00</span>
+                                </div>
+                                <div id="day3-afternoon" class="space-y-3">
+                                    <!-- 课程项会动态生成 -->
+                                </div>
+                                <button onclick="addCourse('day3-afternoon')" class="mt-3 w-full py-2 border-2 border-dashed border-gray-200 rounded-lg text-gray-400 hover:border-primary hover:text-primary transition-all">
+                                    <i class="fa fa-plus mr-1"></i> 添加课程
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 开班记录模块 -->
+            <div id="module-classRecord" class="module-content hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold">开班记录管理</h2>
+                    <p class="text-gray-500">记录每一期培训的开班信息与参训情况</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow p-6 mb-6">
+                    <h3 class="text-lg font-semibold mb-4">新增开班记录</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">开班时间</label>
+                            <input type="date" id="newClassDate" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">讲师</label>
+                            <input type="text" id="newClassTeacher" placeholder="请输入讲师姓名" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">参训人员（逗号分隔）</label>
+                            <input type="text" id="newClassStudents" placeholder="张三,李四,王五..." class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">培训结语</label>
+                            <input type="text" id="newClassConclusion" placeholder="本次培训总结..." class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                        </div>
+                    </div>
+                    <button onclick="addClassRecord()" class="mt-4 px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-all">
+                        <i class="fa fa-plus mr-1"></i> 保存记录
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="classRecordList">
+                    <!-- 开班记录卡片会动态生成 -->
+                </div>
+            </div>
+
+            <!-- 题库系统模块 -->
+            <div id="module-questionBank" class="module-content hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold">题库管理系统</h2>
+                    <p class="text-gray-500">管理培训考试试题，支持批量导入与智能解析</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- 添加题目 -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-xl shadow p-6">
+                            <h3 class="text-lg font-semibold mb-4">添加试题</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">题型</label>
+                                    <select id="questionType" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                                        <option value="choice">选择题</option>
+                                        <option value="fill">填空题</option>
+                                        <option value="answer">简答题</option>
+                                        <option value="calc">计算题</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">题目内容</label>
+                                    <textarea id="questionContent" rows="4" placeholder="请输入题目，选择题可自动识别同一行的选项" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none"></textarea>
+                                </div>
+                                <div id="choiceOptionsArea" class="space-y-2">
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">选项（每行一个）</label>
+                                    <textarea id="questionOptions" rows="4" placeholder="A. 选项内容&#10;B. 选项内容" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">答案</label>
+                                    <input type="text" id="questionAnswer" placeholder="请输入参考答案" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                                </div>
+                                <button onclick="addQuestion()" class="w-full px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-all">
+                                    <i class="fa fa-plus mr-1"></i> 添加题目
+                                </button>
+                            </div>
+
+                            <hr class="my-6">
+
+                            <h3 class="text-lg font-semibold mb-4">批量导入</h3>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">批量粘贴试题</label>
+                                <textarea id="batchQuestions" rows="6" placeholder="粘贴批量试题，系统将自动解析选择题格式" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none"></textarea>
+                            </div>
+                            <button onclick="batchImportQuestions()" class="mt-3 w-full px-6 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-all">
+                                <i class="fa fa-upload mr-1"></i> 批量导入
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 题库列表 -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-xl shadow p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-semibold">题库池 (<span id="questionCount">0</span>题)</h3>
+                                <button onclick="batchDeleteQuestions()" class="px-4 py-1 text-red-500 border border-red-200 rounded-lg hover:bg-red-50 transition-all">
+                                    <i class="fa fa-trash mr-1"></i> 批量删除
+                                </button>
+                            </div>
+                            <div class="space-y-4 max-h-[600px] overflow-y-auto" id="questionList">
+                                <!-- 题目列表会动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 考试系统模块 -->
+            <div id="module-exam" class="module-content hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold">考试系统</h2>
+                    <p class="text-gray-500">随机生成试卷，自动管理历史试卷，最多保留5套非固定试卷</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- 生成试卷 -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-xl shadow p-6">
+                            <h3 class="text-lg font-semibold mb-4">生成新试卷</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">选择题 (题数/分数)</label>
+                                    <div class="flex gap-2">
+                                        <input type="number" id="examChoiceCount" min="0" value="5" class="w-1/2 px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                                        <input type="number" id="examChoiceScore" min="0" value="10" class="w-1/2 px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">填空题 (题数/分数)</label>
+                                    <div class="flex gap-2">
+                                        <input type="number" id="examFillCount" min="0" value="5" class="w-1/2 px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                                        <input type="number" id="examFillScore" min="0" value="10" class="w-1/2 px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">简答题 (题数/分数)</label>
+                                    <div class="flex gap-2">
+                                        <input type="number" id="examAnswerCount" min="0" value="2" class="w-1/2 px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                                        <input type="number" id="examAnswerScore" min="0" value="15" class="w-1/2 px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">计算题 (题数/分数)</label>
+                                    <div class="flex gap-2">
+                                        <input type="number" id="examCalcCount" min="0" value="1" class="w-1/2 px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                                        <input type="number" id="examCalcScore" min="0" value="20" class="w-1/2 px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                                    </div>
+                                </div>
+                                <div class="pt-2 border-t">
+                                    <div class="flex justify-between items-center">
+                                        <span class="font-medium">总分</span>
+                                        <span id="examTotalScore" class="text-xl font-bold text-primary">100</span>
+                                    </div>
+                                </div>
+                                <button onclick="generateExam()" class="w-full px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-all">
+                                    <i class="fa fa-magic mr-1"></i> 随机生成试卷
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 历史试卷 -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-xl shadow p-6">
+                            <h3 class="text-lg font-semibold mb-4">历史试卷</h3>
+                            <div class="space-y-4" id="examList">
+                                <!-- 试卷列表会动态生成 -->
+                                <div class="text-center text-gray-400 py-10">
+                                    暂无历史试卷，生成你的第一份试卷吧
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 资料系统模块 -->
+            <div id="module-document" class="module-content hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold">培训资料系统</h2>
+                    <p class="text-gray-500">管理培训相关的PPT、Word、Excel等文档资料</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow p-6">
+                    <div class="border-2 border-dashed border-gray-200 rounded-xl p-10 text-center mb-6 hover:border-primary transition-all">
+                        <input type="file" id="documentFileInput" class="hidden" multiple accept=".ppt,.pptx,.doc,.docx,.xls,.xlsx,.pdf" onchange="uploadDocument(this.files)">
+                        <label for="documentFileInput" class="cursor-pointer">
+                            <i class="fa fa-cloud-upload text-4xl text-gray-300 mb-3"></i>
+                            <p class="text-gray-500">点击或拖拽文件到此处上传</p>
+                            <p class="text-gray-400 text-sm mt-1">支持 PPT, Word, Excel, PDF 等格式</p>
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="documentList">
+                        <!-- 资料列表会动态生成 -->
+                        <div class="text-center text-gray-400 py-10 col-span-full">
+                            暂无上传的资料
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 录音资料模块 -->
+            <div id="module-audio" class="module-content hidden">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold">录音资料系统</h2>
+                    <p class="text-gray-500">管理培训相关的音频录音素材</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow p-6">
+                    <div class="border-2 border-dashed border-gray-200 rounded-xl p-10 text-center mb-6 hover:border-primary transition-all">
+                        <input type="file" id="audioFileInput" class="hidden" multiple accept="audio/*" onchange="uploadAudio(this.files)">
+                        <label for="audioFileInput" class="cursor-pointer">
+                            <i class="fa fa-microphone text-4xl text-gray-300 mb-3"></i>
+                            <p class="text-gray-500">点击或拖拽音频文件到此处上传</p>
+                            <p class="text-gray-400 text-sm mt-1">支持 MP3, WAV, M4A 等所有音频格式</p>
+                        </label>
+                    </div>
+
+                    <div class="space-y-4" id="audioList">
+                        <!-- 录音列表会动态生成 -->
+                        <div class="text-center text-gray-400 py-10">
+                            暂无上传的录音资料
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 添加课程的弹窗 -->
+    <div id="courseModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+            <h3 class="text-lg font-semibold mb-4">添加课程</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">时间段</label>
+                    <input type="text" id="courseTime" placeholder="例如: 09:00~10:30" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">课程名称</label>
+                    <input type="text" id="courseName" placeholder="请输入课程名称" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">课程内容（换行自动加序号）</label>
+                    <textarea id="courseContent" rows="4" placeholder="每行输入一个内容点，系统自动排版" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none"></textarea>
+                </div>
+            </div>
+            <div class="flex justify-end gap-3 mt-6">
+                <button onclick="closeCourseModal()" class="px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50 transition-all">取消</button>
+                <button onclick="saveCourse()" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-all">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 当前编辑的课程容器ID
+        let currentCourseContainer = '';
+        // 选中的题目ID
+        let selectedQuestions = new Set();
+
+        // 初始化数据
+        function initData() {
+            // 初始化课程表数据
+            if (!localStorage.getItem('training_courses')) {
+                const defaultCourses = {
+                    'day1-morning': [
+                        {
+                            time: '09:00~10:30',
+                            name: '助贷行业概况',
+                            content: '行业发展历程\n市场规模与现状\n未来发展趋势'
+                        },
+                        {
+                            time: '10:45~12:00',
+                            name: '合规政策解读',
+                            content: '最新监管政策\n合规红线要求\n违规案例分析'
+                        }
+                    ],
+                    'day1-afternoon': [
+                        {
+                            time: '14:00~15:30',
+                            name: '产品体系介绍',
+                            content: '公司产品列表\n各产品准入条件\n利率与费用说明'
+                        },
+                        {
+                            time: '15:45~17:30',
+                            name: '客户资质审核',
+                            content: '征信报告解读\n收入证明审核\n负债比计算方法'
+                        }
+                    ],
+                    'day2-morning': [
+                        {
+                            time: '09:00~10:30',
+                            name: '进件流程实操',
+                            content: '系统操作流程\n资料上传规范\n进件注意事项'
+                        },
+                        {
+                            time: '10:45~12:00',
+                            name: '审批规则详解',
+                            content: '自动审批规则\n人工审批要点\n拒贷原因分析'
+                        }
+                    ],
+                    'day2-afternoon': [
+                        {
+                            time: '14:00~15:30',
+                            name: '沟通技巧培训',
+                            content: '客户沟通话术\n异议处理方法\n需求挖掘技巧'
+                        },
+                        {
+                            time: '15:45~17:30',
+                            name: '案例分析研讨',
+                            content: '成功案例分享\n失败案例复盘\n小组讨论分享'
+                        }
+                    ],
+                    'day3-morning': [
+                        {
+                            time: '09:00~10:30',
+                            name: '风控要点培训',
+                            content: '欺诈风险识别\n虚假资料排查\n风险预警信号'
+                        },
+                        {
+                            time: '10:45~12:00',
+                            name: '贷后管理规范',
+                            content: '贷后回访流程\n逾期处理方法\n客户维护技巧'
+                        }
+                    ],
+                    'day3-afternoon': [
+                        {
+                            time: '14:00~16:00',
+                            name: '培训考核与答疑',
+                            content: '培训内容总结\n学员疑问解答\n考核安排说明'
+                        }
+                    ]
+                };
+                localStorage.setItem('training_courses', JSON.stringify(defaultCourses));
+            }
+
+            // 初始化开班记录
+            if (!localStorage.getItem('training_classRecords')) {
+                localStorage.setItem('training_classRecords', JSON.stringify([]));
+            }
+
+            // 初始化题库
+            if (!localStorage.getItem('training_questions')) {
+                const defaultQuestions = [
+                    {
+                        id: Date.now(),
+                        type: 'choice',
+                        content: '助贷业务的核心合规红线不包括以下哪项？',
+                        options: ['A. 不得收取砍头息', 'B. 不得暴力催收', 'C. 不得向客户透露利率', 'D. 不得虚假宣传'],
+                        answer: 'C'
+                    },
+                    {
+                        id: Date.now() + 1,
+                        type: 'fill',
+                        content: '助贷业务中，客户的月负债比通常不能超过______%。',
+                        options: [],
+                        answer: '50'
+                    },
+                    {
+                        id: Date.now() + 2,
+                        type: 'answer',
+                        content: '请简述助贷业务中，如何识别客户的虚假收入证明？',
+                        options: [],
+                        answer: '可以从以下几个方面识别：1. 银行流水与收入证明是否匹配；2. 工作证明的公章是否真实；3. 社保公积金缴纳基数是否与收入匹配；4. 致电单位核实收入情况。'
+                    },
+                    {
+                        id: Date.now() + 3,
+                        type: 'calc',
+                        content: '客户月收入10000元，现有房贷月供3000元，信用卡月均还款1000元，请问该客户最多能承受的新增贷款月供是多少？（按照50%的负债比计算）',
+                        options: [],
+                        answer: '10000*50% - 3000 - 1000 = 1000元'
+                    }
+                ];
+                localStorage.setItem('training_questions', JSON.stringify(defaultQuestions));
+            }
+
+            // 初始化试卷
+            if (!localStorage.getItem('training_exams')) {
+                localStorage.setItem('training_exams', JSON.stringify([]));
+            }
+
+            // 初始化资料
+            if (!localStorage.getItem('training_documents')) {
+                localStorage.setItem('training_documents', JSON.stringify([]));
+            }
+
+            // 初始化录音
+            if (!localStorage.getItem('training_audios')) {
+                localStorage.setItem('training_audios', JSON.stringify([]));
+            }
+
+            // 渲染所有数据
+            renderCourses();
+            renderClassRecords();
+            renderQuestions();
+            renderExams();
+            renderDocuments();
+            renderAudios();
+        }
+
+        // 模块切换
+        document.querySelectorAll('[data-module]').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const module = this.dataset.module;
+                
+                // 更新导航状态
+                document.querySelectorAll('[data-module]').forEach(nav => {
+                    nav.classList.remove('sidebar-item-active');
+                    nav.classList.add('hover:bg-gray-700/50');
+                });
+                this.classList.add('sidebar-item-active');
+                this.classList.remove('hover:bg-gray-700/50');
+                
+                // 更新内容显示
+                document.querySelectorAll('.module-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                document.getElementById(`module-${module}`).classList.remove('hidden');
+            });
+        });
+
+        // 题型切换显示选项区域
+        document.getElementById('questionType').addEventListener('change', function() {
+            const optionsArea = document.getElementById('choiceOptionsArea');
+            if (this.value === 'choice') {
+                optionsArea.classList.remove('hidden');
+            } else {
+                optionsArea.classList.add('hidden');
+            }
+        });
+
+        // 分数计算
+        document.querySelectorAll('#examChoiceCount, #examChoiceScore, #examFillCount, #examFillScore, #examAnswerCount, #examAnswerScore, #examCalcCount, #examCalcScore').forEach(input => {
+            input.addEventListener('input', calculateTotalScore);
+        });
+
+        function calculateTotalScore() {
+            const choice = parseInt(document.getElementById('examChoiceCount').value) * parseInt(document.getElementById('examChoiceScore').value) || 0;
+            const fill = parseInt(document.getElementById('examFillCount').value) * parseInt(document.getElementById('examFillScore').value) || 0;
+            const answer = parseInt(document.getElementById('examAnswerCount').value) * parseInt(document.getElementById('examAnswerScore').value) || 0;
+            const calc = parseInt(document.getElementById('examCalcCount').value) * parseInt(document.getElementById('examCalcScore').value) || 0;
+            
+            const total = choice + fill + answer + calc;
+            document.getElementById('examTotalScore').textContent = total;
+            
+            if (total !== 100) {
+                document.getElementById('examTotalScore').classList.add('text-red-500');
+            } else {
+                document.getElementById('examTotalScore').classList.remove('text-red-500');
+            }
+        }
+
+        // 课程表相关
+        function addCourse(containerId) {
+            currentCourseContainer = containerId;
+            // 清空表单
+            document.getElementById('courseTime').value = '';
+            document.getElementById('courseName').value = '';
+            document.getElementById('courseContent').value = '';
+            // 显示弹窗
+            document.getElementById('courseModal').classList.remove('hidden');
+        }
+
+        function closeCourseModal() {
+            document.getElementById('courseModal').classList.add('hidden');
+        }
+
+        function saveCourse() {
+            const time = document.getElementById('courseTime').value;
+            const name = document.getElementById('courseName').value;
+            const content = document.getElementById('courseContent').value;
+            
+            if (!time || !name) {
+                alert('请填写时间段和课程名称');
+                return;
+            }
+
+            // 保存数据
+            const courses = JSON.parse(localStorage.getItem('training_courses'));
+            courses[currentCourseContainer].push({
+                time,
+                name,
+                content
+            });
+            localStorage.setItem('training_courses', JSON.stringify(courses));
+
+            // 重新渲染
+            renderCourses();
+            closeCourseModal();
+        }
+
+        function deleteCourse(containerId, index) {
+            if (confirm('确定要删除这个课程吗？')) {
+                const courses = JSON.parse(localStorage.getItem('training_courses'));
+                courses[containerId].splice(index, 1);
+                localStorage.setItem('training_courses', JSON.stringify(courses));
+                renderCourses();
+            }
+        }
+
+        function renderCourses() {
+            const courses = JSON.parse(localStorage.getItem('training_courses'));
+            
+            for (const containerId in courses) {
+                const container = document.getElementById(containerId);
+                container.innerHTML = '';
+                
+                courses[containerId].forEach((course, index) => {
+                    // 处理内容，自动加序号
+                    const contentLines = course.content.split('\n').filter(line => line.trim());
+                    const formattedContent = contentLines.map((line, i) => `${i+1}. ${line}`).join('<br>');
+                    
+                    const courseHtml = `
+                        <div class="bg-neutral rounded-lg p-3 card-hover">
+                            <div class="flex justify-between items-start">
+                                <span class="text-xs text-gray-500">${course.time}</span>
+                                <button onclick="deleteCourse('${containerId}', ${index})" class="text-red-400 hover:text-red-600 text-xs">
+                                    <i class="fa fa-times"></i>
+                                </button>
+                            </div>
+                            <h4 class="font-medium mt-1">${course.name}</h4>
+                            <p class="text-sm text-gray-600 mt-1">${formattedContent}</p>
+                        </div>
+                    `;
+                    container.innerHTML += courseHtml;
+                });
+            }
+        }
+
+        // 开班记录相关
+        function addClassRecord() {
+            const date = document.getElementById('newClassDate').value;
+            const teacher = document.getElementById('newClassTeacher').value;
+            const studentsStr = document.getElementById('newClassStudents').value;
+            const conclusion = document.getElementById('newClassConclusion').value;
+            
+            if (!date || !teacher || !studentsStr) {
+                alert('请填写完整的开班信息');
+                return;
+            }
+            
+            const students = studentsStr.split(',').map(s => s.trim()).filter(s => s);
+            
+            const records = JSON.parse(localStorage.getItem('training_classRecords'));
+            records.unshift({
+                id: Date.now(),
+                date,
+                teacher,
+                students,
+                conclusion,
+                createTime: new Date().toISOString()
+            });
+            
+            localStorage.setItem('training_classRecords', JSON.stringify(records));
+            
+            // 清空表单
+            document.getElementById('newClassDate').value = '';
+            document.getElementById('newClassTeacher').value = '';
+            document.getElementById('newClassStudents').value = '';
+            document.getElementById('newClassConclusion').value = '';
+            
+            renderClassRecords();
+        }
+
+        function deleteClassRecord(id) {
+            if (confirm('确定要删除这条开班记录吗？')) {
+                const records = JSON.parse(localStorage.getItem('training_classRecords'));
+                const newRecords = records.filter(r => r.id !== id);
+                localStorage.setItem('training_classRecords', JSON.stringify(newRecords));
+                renderClassRecords();
+            }
+        }
+
+        function renderClassRecords() {
+            const records = JSON.parse(localStorage.getItem('training_classRecords'));
+            const container = document.getElementById('classRecordList');
+            
+            if (records.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center text-gray-400 py-10">
+                        暂无开班记录，添加你的第一期培训记录吧
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            records.forEach(record => {
+                const recordHtml = `
+                    <div class="bg-white rounded-xl shadow p-5 card-hover">
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm">${record.date}</span>
+                            <button onclick="deleteClassRecord(${record.id})" class="text-red-400 hover:text-red-600">
+                                <i class="fa fa-trash text-sm"></i>
+                            </button>
+                        </div>
+                        <h4 class="font-semibold mb-2">讲师: ${record.teacher}</h4>
+                        <div class="text-sm text-gray-600 mb-2">
+                            <i class="fa fa-users mr-1"></i> 参训${record.students.length}人
+                            <div class="mt-1 flex flex-wrap gap-1">
+                                ${record.students.map(s => `<span class="bg-gray-100 px-2 py-0.5 rounded text-xs">${s}</span>`).join('')}
+                            </div>
+                        </div>
+                        ${record.conclusion ? `<p class="text-sm text-gray-500 mt-3 border-t pt-3">"${record.conclusion}"</p>` : ''}
+                    </div>
+                `;
+                container.innerHTML += recordHtml;
+            });
+        }
+
+        // 题库相关
+        function processChoiceText(text) {
+            // 自动分离同一行的题目和选项，匹配 A. B. C. D. 或者 1. 2. 3. 4. 这样的前缀
+            // 先把所有的选项前缀前面加换行
+            let processed = text.replace(/\s+([A-Za-z]\.|\d+\.)/g, '\n$1');
+            return processed;
+        }
+
+        function addQuestion() {
+            const type = document.getElementById('questionType').value;
+            let content = document.getElementById('questionContent').value;
+            let options = [];
+            let answer = document.getElementById('questionAnswer').value;
+            
+            if (!content) {
+                alert('请输入题目内容');
+                return;
+            }
+            
+            if (type === 'choice') {
+                // 处理选择题的选项
+                let optionsText = document.getElementById('questionOptions').value;
+                if (!optionsText) {
+                    alert('请输入选择题选项');
+                    return;
+                }
+                options = optionsText.split('\n').filter(line => line.trim());
+            }
+            
+            const questions = JSON.parse(localStorage.getItem('training_questions'));
+            questions.push({
+                id: Date.now(),
+                type,
+                content,
+                options,
+                answer
+            });
+            
+            localStorage.setItem('training_questions', JSON.stringify(questions));
+            
+            // 清空表单
+            document.getElementById('questionContent').value = '';
+            document.getElementById('questionOptions').value = '';
+            document.getElementById('questionAnswer').value = '';
+            
+            renderQuestions();
+        }
+
+        function batchImportQuestions() {
+            const batchText = document.getElementById('batchQuestions').value;
+            if (!batchText) {
+                alert('请输入批量试题内容');
+                return;
+            }
+            
+            // 简单的解析，按空行分割题目
+            const questionBlocks = batchText.split(/\n\s*\n/).filter(block => block.trim());
+            const questions = JSON.parse(localStorage.getItem('training_questions'));
+            
+            questionBlocks.forEach(block => {
+                // 简单判断题型，有选项的是选择题
+                const lines = block.split('\n').filter(line => line.trim());
+                const hasOptions = lines.some(line => /^[A-Za-z]\./.test(line.trim()));
+                
+                if (hasOptions) {
+                    // 选择题
+                    let content = '';
+                    let options = [];
+                    let answer = '';
+                    
+                    lines.forEach(line => {
+                        const trimmed = line.trim();
+                        if (/^[A-Za-z]\./.test(trimmed)) {
+                            options.push(trimmed);
+                        } else if (trimmed.startsWith('答案:')) {
+                            answer = trimmed.replace('答案:', '').trim();
+                        } else {
+                            content += trimmed + ' ';
+                        }
+                    });
+                    
+                    // 处理题目和选项可能在同一行的情况
+                    content = processChoiceText(content.trim());
+                    
+                    questions.push({
+                        id: Date.now() + Math.random(),
+                        type: 'choice',
+                        content: content.trim(),
+                        options,
+                        answer
+                    });
+                } else {
+                    // 其他题型，默认简答题
+                    let content = '';
+                    let answer = '';
+                    
+                    lines.forEach(line => {
+                        const trimmed = line.trim();
+                        if (trimmed.startsWith('答案:')) {
+                            answer = trimmed.replace('答案:', '').trim();
+                        } else {
+                            content += trimmed + ' ';
+                        }
+                    });
+                    
+                    questions.push({
+                        id: Date.now() + Math.random(),
+                        type: 'answer',
+                        content: content.trim(),
+                        options: [],
+                        answer
+                    });
+                }
+            });
+            
+            localStorage.setItem('training_questions', JSON.stringify(questions));
+            
+            document.getElementById('batchQuestions').value = '';
+            renderQuestions();
+            alert(`成功导入 ${questionBlocks.length} 道题目`);
+        }
+
+        function toggleSelectQuestion(id) {
+            if (selectedQuestions.has(id)) {
+                selectedQuestions.delete(id);
+            } else {
+                selectedQuestions.add(id);
+            }
+            renderQuestions();
+        }
+
+        function batchDeleteQuestions() {
+            if (selectedQuestions.size === 0) {
+                alert('请先选择要删除的题目');
+                return;
+            }
+            
+            if (confirm(`确定要删除选中的 ${selectedQuestions.size} 道题目吗？`)) {
+                let questions = JSON.parse(localStorage.getItem('training_questions'));
+                questions = questions.filter(q => !selectedQuestions.has(q.id));
+                localStorage.setItem('training_questions', JSON.stringify(questions));
+                selectedQuestions.clear();
+                renderQuestions();
+            }
+        }
+
+        function deleteQuestion(id) {
+            if (confirm('确定要删除这道题目吗？')) {
+                let questions = JSON.parse(localStorage.getItem('training_questions'));
+                questions = questions.filter(q => q.id !== id);
+                localStorage.setItem('training_questions', JSON.stringify(questions));
+                renderQuestions();
+            }
+        }
+
+        function renderQuestions() {
+            const questions = JSON.parse(localStorage.getItem('training_questions'));
+            const container = document.getElementById('questionList');
+            document.getElementById('questionCount').textContent = questions.length;
+            
+            if (questions.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center text-gray-400 py-10">
+                        题库为空，添加你的第一道题目吧
+                    </div>
+                `;
+                return;
+            }
+            
+            const typeMap = {
+                'choice': {name: '选择题', color: 'blue'},
+                'fill': {name: '填空题', color: 'green'},
+                'answer': {name: '简答题', color: 'purple'},
+                'calc': {name: '计算题', color: 'orange'}
+            };
+            
+            container.innerHTML = '';
+            
+            questions.forEach(q => {
+                const typeInfo = typeMap[q.type];
+                const isSelected = selectedQuestions.has(q.id);
+                
+                let optionsHtml = '';
+                if (q.type === 'choice' && q.options.length > 0) {
+                    optionsHtml = `<div class="mt-2 text-sm text-gray-600 grid grid-cols-2 gap-1">
+                        ${q.options.map(opt => `<div>• ${opt}</div>`).join('')}
+                    </div>`;
+                }
+                
+                const questionHtml = `
+                    <div class="border border-gray-100 rounded-lg p-4 ${isSelected ? 'bg-primary/5 border-primary' : ''} card-hover">
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleSelectQuestion(${q.id})" class="mt-1">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-${typeInfo.color}-100 text-${typeInfo.color}-700 px-2 py-0.5 rounded text-xs">${typeInfo.name}</span>
+                                </div>
+                                <p class="font-medium">${q.content}</p>
+                                ${optionsHtml}
+                                <p class="text-sm text-gray-500 mt-2">答案: ${q.answer}</p>
+                            </div>
+                            <button onclick="deleteQuestion(${q.id})" class="text-red-400 hover:text-red-600">
+                                <i class="fa fa-trash text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += questionHtml;
+            });
+        }
+
+        // 考试系统相关
+        function generateExam() {
+            const choiceCount = parseInt(document.getElementById('examChoiceCount').value) || 0;
+            const choiceScore = parseInt(document.getElementById('examChoiceScore').value) || 0;
+            const fillCount = parseInt(document.getElementById('examFillCount').value) || 0;
+            const fillScore = parseInt(document.getElementById('examFillScore').value) || 0;
+            const answerCount = parseInt(document.getElementById('examAnswerCount').value) || 0;
+            const answerScore = parseInt(document.getElementById('examAnswerScore').value) || 0;
+            const calcCount = parseInt(document.getElementById('examCalcCount').value) || 0;
+            const calcScore = parseInt(document.getElementById('examCalcScore').value) || 0;
+            
+            const total = choiceCount * choiceScore + fillCount * fillScore + answerCount * answerScore + calcCount * calcScore;
+            if (total !== 100) {
+                alert('总分必须为100分，请调整题型分数设置');
+                return;
+            }
+            
+            const questions = JSON.parse(localStorage.getItem('training_questions'));
+            if (questions.length === 0) {
+                alert('题库为空，无法生成试卷，请先添加题目');
+                return;
+            }
+            
+            // 按题型分组
+            const choiceQuestions = questions.filter(q => q.type === 'choice');
+            const fillQuestions = questions.filter(q => q.type === 'fill');
+            const answerQuestions = questions.filter(q => q.type === 'answer');
+            const calcQuestions = questions.filter(q => q.type === 'calc');
+            
+            if (choiceQuestions.length < choiceCount) {
+                alert(`选择题不足，当前题库只有${choiceQuestions.length}道选择题，需要${choiceCount}道`);
+                return;
+            }
+            if (fillQuestions.length < fillCount) {
+                alert(`填空题不足，当前题库只有${fillQuestions.length}道填空题，需要${fillCount}道`);
+                return;
+            }
+            if (answerQuestions.length < answerCount) {
+                alert(`简答题不足，当前题库只有${answerQuestions.length}道简答题，需要${answerCount}道`);
+                return;
+            }
+            if (calcQuestions.length < calcCount) {
+                alert(`计算题不足，当前题库只有${calcQuestions.length}道计算题，需要${calcCount}道`);
+                return;
+            }
+            
+            // 随机抽题
+            function shuffle(arr, count) {
+                const shuffled = [...arr];
+                for (let i = shuffled.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                }
+                return shuffled.slice(0, count);
+            }
+            
+            const selectedChoice = shuffle(choiceQuestions, choiceCount);
+            const selectedFill = shuffle(fillQuestions, fillCount);
+            const selectedAnswer = shuffle(answerQuestions, answerCount);
+            const selectedCalc = shuffle(calcQuestions, calcCount);
+            
+            const exam = {
+                id: Date.now(),
+                name: `试卷_${new Date().toLocaleDateString()}`,
+                isFixed: false,
+                createTime: new Date().toISOString(),
+                config: {
+                    choice: {count: choiceCount, score: choiceScore},
+                    fill: {count: fillCount, score: fillScore},
+                    answer: {count: answerCount, score: answerScore},
+                    calc: {count: calcCount, score: calcScore}
+                },
+                questions: [...selectedChoice, ...selectedFill, ...selectedAnswer, ...selectedCalc]
+            };
+            
+            // 处理试卷存储，最多保留5套非固定的
+            let exams = JSON.parse(localStorage.getItem('training_exams'));
+            
+            // 过滤出非固定的试卷
+            const nonFixedExams = exams.filter(e => !e.isFixed);
+            if (nonFixedExams.length >= 5) {
+                // 删除最早的非固定试卷
+                const oldestNonFixed = nonFixedExams[nonFixedExams.length - 1];
+                exams = exams.filter(e => e.id !== oldestNonFixed.id);
+            }
+            
+            exams.unshift(exam);
+            localStorage.setItem('training_exams', JSON.stringify(exams));
+            
+            renderExams();
+            alert('试卷生成成功！');
+        }
+
+        function toggleFixExam(id) {
+            const exams = JSON.parse(localStorage.getItem('training_exams'));
+            const exam = exams.find(e => e.id === id);
+            if (exam) {
+                exam.isFixed = !exam.isFixed;
+                localStorage.setItem('training_exams', JSON.stringify(exams));
+                renderExams();
+            }
+        }
+
+        function deleteExam(id) {
+            if (confirm('确定要删除这份试卷吗？')) {
+                let exams = JSON.parse(localStorage.getItem('training_exams'));
+                exams = exams.filter(e => e.id !== id);
+                localStorage.setItem('training_exams', JSON.stringify(exams));
+                renderExams();
+            }
+        }
+
+        function renderExams() {
+            const exams = JSON.parse(localStorage.getItem('training_exams'));
+            const container = document.getElementById('examList');
+            
+            if (exams.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center text-gray-400 py-10">
+                        暂无历史试卷，生成你的第一份试卷吧
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            exams.forEach(exam => {
+                const typeMap = {
+                    'choice': '选择',
+                    'fill': '填空',
+                    'answer': '简答',
+                    'calc': '计算'
+                };
+                
+                const configText = Object.entries(exam.config).filter(([k, v]) => v.count > 0).map(([k, v]) => `${typeMap[k]}${v.count}题(${v.score}分)`).join(', ');
+                
+                const examHtml = `
+                    <div class="border border-gray-100 rounded-lg p-5 card-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-semibold">${exam.name}</h4>
+                                    ${exam.isFixed ? '<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs">已固定</span>' : ''}
+                                </div>
+                                <p class="text-sm text-gray-500 mt-1">生成时间: ${new Date(exam.createTime).toLocaleString()}</p>
+                                <p class="text-sm text-gray-600 mt-2">题型配置: ${configText}</p>
+                                <p class="text-sm text-gray-600">共 ${exam.questions.length} 道题目</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="toggleFixExam(${exam.id})" class="px-3 py-1 text-sm ${exam.isFixed ? 'text-gray-500 border border-gray-200' : 'text-green-500 border border-green-200'} rounded-lg hover:bg-gray-50 transition-all">
+                                    ${exam.isFixed ? '<i class="fa fa-unlock mr-1"></i> 取消固定' : '<i class="fa fa-lock mr-1"></i> 固定试卷'}
+                                </button>
+                                <button onclick="deleteExam(${exam.id})" class="px-3 py-1 text-sm text-red-500 border border-red-200 rounded-lg hover:bg-red-50 transition-all">
+                                    <i class="fa fa-trash mr-1"></i> 删除
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += examHtml;
+            });
+        }
+
+        // 资料系统相关
+        function uploadDocument(files) {
+            if (files.length === 0) return;
+            
+            const documents = JSON.parse(localStorage.getItem('training_documents'));
+            
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    documents.unshift({
+                        id: Date.now() + Math.random(),
+                        name: file.name,
+                        size: (file.size / 1024 / 1024).toFixed(2) + ' MB',
+                        type: file.type,
+                        data: e.target.result,
+                        uploadTime: new Date().toISOString()
+                    });
+                    
+                    localStorage.setItem('training_documents', JSON.stringify(documents));
+                    renderDocuments();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function deleteDocument(id) {
+            if (confirm('确定要删除这个资料吗？')) {
+                let documents = JSON.parse(localStorage.getItem('training_documents'));
+                documents = documents.filter(d => d.id !== id);
+                localStorage.setItem('training_documents', JSON.stringify(documents));
+                renderDocuments();
+            }
+        }
+
+        function downloadDocument(id) {
+            const documents = JSON.parse(localStorage.getItem('training_documents'));
+            const doc = documents.find(d => d.id === id);
+            if (doc) {
+                const link = document.createElement('a');
+                link.href = doc.data;
+                link.download = doc.name;
+                link.click();
+            }
+        }
+
+        function getFileIcon(name) {
+            const ext = name.split('.').pop().toLowerCase();
+            if (['ppt', 'pptx'].includes(ext)) return 'fa-file-powerpoint-o text-orange-500';
+            if (['doc', 'docx'].includes(ext)) return 'fa-file-word-o text-blue-500';
+            if (['xls', 'xlsx'].includes(ext)) return 'fa-file-excel-o text-green-500';
+            if (['pdf'].includes(ext)) return 'fa-file-pdf-o text-red-500';
+            return 'fa-file-o text-gray-500';
+        }
+
+        function renderDocuments() {
+            const documents = JSON.parse(localStorage.getItem('training_documents'));
+            const container = document.getElementById('documentList');
+            
+            if (documents.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center text-gray-400 py-10 col-span-full">
+                        暂无上传的资料
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            documents.forEach(doc => {
+                const icon = getFileIcon(doc.name);
+                const docHtml = `
+                    <div class="border border-gray-100 rounded-lg p-4 card-hover">
+                        <div class="flex items-center gap-3 mb-3">
+                            <i class="fa ${icon} text-2xl"></i>
+                            <div class="flex-1 min-w-0">
+                                <h4 class="font-medium truncate">${doc.name}</h4>
+                                <p class="text-xs text-gray-500">${doc.size}</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="downloadDocument(${doc.id})" class="flex-1 px-3 py-1 text-sm text-primary border border-primary/30 rounded-lg hover:bg-primary/5 transition-all">
+                                <i class="fa fa-download mr-1"></i> 下载
+                            </button>
+                            <button onclick="deleteDocument(${doc.id})" class="px-3 py-1 text-sm text-red-500 border border-red-200 rounded-lg hover:bg-red-50 transition-all">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += docHtml;
+            });
+        }
+
+        // 录音资料相关
+        function uploadAudio(files) {
+            if (files.length === 0) return;
+            
+            const audios = JSON.parse(localStorage.getItem('training_audios'));
+            
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    audios.unshift({
+                        id: Date.now() + Math.random(),
+                        name: file.name,
+                        size: (file.size / 1024 / 1024).toFixed(2) + ' MB',
+                        data: e.target.result,
+                        uploadTime: new Date().toISOString()
+                    });
+                    
+                    localStorage.setItem('training_audios', JSON.stringify(audios));
+                    renderAudios();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function deleteAudio(id) {
+            if (confirm('确定要删除这个录音吗？')) {
+                let audios = JSON.parse(localStorage.getItem('training_audios'));
+                audios = audios.filter(a => a.id !== id);
+                localStorage.setItem('training_audios', JSON.stringify(audios));
+                renderAudios();
+            }
+        }
+
+        function renderAudios() {
+            const audios = JSON.parse(localStorage.getItem('training_audios'));
+            const container = document.getElementById('audioList');
+            
+            if (audios.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center text-gray-400 py-10">
+                        暂无上传的录音资料
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            audios.forEach(audio => {
+                const audioHtml = `
+                    <div class="border border-gray-100 rounded-lg p-5 card-hover">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                                <i class="fa fa-music text-primary text-xl"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-medium">${audio.name}</h4>
+                                <p class="text-xs text-gray-500">${audio.size} · 上传于 ${new Date(audio.uploadTime).toLocaleString()}</p>
+                                <audio controls src="${audio.data}" class="mt-2 w-full">
+                                    您的浏览器不支持音频播放
+                                </audio>
+                            </div>
+                            <button onclick="deleteAudio(${audio.id})" class="text-red-400 hover:text-red-600">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += audioHtml;
+            });
+        }
+
+        // 初始化
+        window.onload = function() {
+            initData();
+        };
+    </script>
+</body>
+</html>
